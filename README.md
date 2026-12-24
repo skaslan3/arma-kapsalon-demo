@@ -1,2 +1,4 @@
-# arma-kapsalon-demo
-Demo: ontwerpvoorstel, niet de officiële website
+# Demo Arma Kapsalon
+
+Ontwerpvoorstel, niet de officiële website van Arma Kapsalon.
+Logo en foto's zijn van de eigenaar.
