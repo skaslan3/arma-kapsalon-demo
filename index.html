@@ -66,9 +66,8 @@ section{padding:88px 0}
 .zaak .breed{grid-column:1/-1;height:min(46vw,480px)}
 
 #werk .rij{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
-.post{position:relative;overflow:hidden;border:1px solid var(--lijn);border-radius:4px;padding-top:calc(100% + 54px);background:var(--licht)}
-.post iframe{position:absolute;inset:0 0 auto;width:100%;height:calc(100% + 260px);border:0}
-.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post{position:relative;overflow:hidden;border:1px solid var(--lijn);border-radius:4px;aspect-ratio:1;background:var(--licht)}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 #werk .meer{display:inline-block;margin-top:28px;font-weight:600;color:var(--rood-d);text-underline-offset:4px}
 
 #contact{background:var(--pruim);color:#eadfe1}
@@ -123,7 +122,7 @@ section{padding:60px 0}
 .zaak .foto{height:250px}
 .zaak .foto:last-child{grid-column:1/-1}
 #werk .rij{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:0 20px 8px}
-.post{flex:0 0 min(82vw,340px);height:calc(min(82vw,340px) + 54px);padding-top:0;scroll-snap-align:center}
+.post{flex:0 0 min(82vw,340px);scroll-snap-align:center}
 .contact{grid-template-columns:1fr;gap:48px}
 body{padding-bottom:64px}
 .bel{display:grid;grid-template-columns:1.25fr 1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--rood);color:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
@@ -163,18 +162,18 @@ body{padding-bottom:64px}
 </div>
 <a class="score" href="https://www.google.com/maps/search/Arma+Kapsalon+Stratingplantsoen+11+Velsen-Noord?hl=nl">4,8 van 5 op Google, uit 108 reviews</a>
 </div>
-<img class="foto" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb62q2m99iTvlZy2ajrQdpkaff6FD-p7QEgz0II0-mJ7lEDM2cb91KN5u1tqJvczsRuSN6tgIGu35vBYdP0WvWOxrZsStBopvqgu4N7yZ3FIqGUIhXKGQFy7r-NbM2Ue10Wf8S0=w1400-k-no" alt="De voorkant van Arma Kapsalon met de rood-wit gestreepte luifel">
+<img class="foto" src="fotos/voorkant.jpg" alt="De voorkant van Arma Kapsalon met de rood-wit gestreepte luifel">
 </div>
 
 <section id="werk"><div class="wrap">
 <h2>Voorbeelden van ons werk</h2>
 <div class="rij" tabindex="0" role="group" aria-label="Voorbeelden van kapsels">
-<div class="post"><iframe loading="lazy" src="https://www.instagram.com/p/CQLmDySlSCL/embed/" title="Instagram-post van Arma Kapsalon: kort opgeschoren kapsel, van achteren" scrolling="no"></iframe></div>
+<div class="post"><img loading="lazy" src="fotos/kapsel-1.jpg" alt="Kort opgeschoren kapsel, van achteren"></div>
 <div class="post"><img loading="lazy" src="https://www.armakapsalon.nl/wp-content/uploads/2019/04/arma-kapsalon.jpg" alt="Klant in de stoel, het kapsel wordt afgewerkt met haarlak"></div>
-<div class="post"><iframe loading="lazy" src="https://www.instagram.com/p/CQLmBEXl9nh/embed/" title="Instagram-post van Arma Kapsalon: opgeschoren zijkant met baard" scrolling="no"></iframe></div>
-<div class="post"><iframe loading="lazy" src="https://www.instagram.com/p/CQBMEoGFxv4/embed/" title="Instagram-post van Arma Kapsalon: lang van boven, zijkant kort" scrolling="no"></iframe></div>
-<div class="post"><iframe loading="lazy" src="https://www.instagram.com/p/CQLl_c1lXxh/embed/" title="Instagram-post van Arma Kapsalon: strakke fade met baard" scrolling="no"></iframe></div>
-<div class="post"><iframe loading="lazy" src="https://www.instagram.com/p/CQBMBQmFc6l/embed/" title="Instagram-post van Arma Kapsalon: lang van boven, andere kant" scrolling="no"></iframe></div>
+<div class="post"><img loading="lazy" src="fotos/kapsel-2.jpg" alt="Opgeschoren zijkant met baard"></div>
+<div class="post"><img loading="lazy" src="fotos/kapsel-3.jpg" alt="Lang van boven, zijkant kort"></div>
+<div class="post"><img loading="lazy" src="fotos/kapsel-4.jpg" alt="Strakke fade met baard"></div>
+<div class="post"><img loading="lazy" src="fotos/kapsel-5.jpg" alt="Lang van boven, andere kant"></div>
 </div>
 <a class="meer" href="https://www.instagram.com/arma_kapsalon/">Bekijk meer kapsels op Instagram</a>
 </div></section>
@@ -243,9 +242,9 @@ body{padding-bottom:64px}
 <h2>Kom binnen kijken</h2>
 <div class="zaak">
 <img class="foto breed" loading="lazy" src="https://www.armakapsalon.nl/wp-content/uploads/2019/04/WhatsApp-Image-2019-03-25-at-14.45.44.jpeg" alt="Overzicht van de kapsalon met kapstoelen, spiegels en wachttafel">
-<img class="foto" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb47gycBpcoIy1lixzol0UJuBKnERYLo2pjtJw2Ygnwuq3wcdNDlNyxaX-YJShwWelMWff4okv4U9UbqjQlJPiDOoWuMUG5Y5-7VcmzShLaj6d3wEQK9znD66B0gYOxc_hvAIDyW=w1000-k-no" alt="Kapstoelen voor ronde spiegels">
-<img class="foto" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6dp0cWDC-xkcB2tD0MAlq7MvTZaMxy8C8e1qmBXX1y9r7hblPN8zU6QEVk9lepk4KRVXsaSyx5DiZobgSoA7CiMvY1nDOpjtwES3PjWkohj03-0MoiUYZKj2Vieh4hmjsPt728Uw=w1000-k-no" alt="Wachttafel met rode stoelen bij het raam">
-<img class="foto" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4XMSLM74tXlgmD5LuethyjUKrmqzbcyrFqtu4y3yILH-MT1Fcyt-WaXMllXhj3FS1XmXsNhEPoi2MPr03Sjfd-tvGNq-cjbEGoGAy_maVpWHlPA59dHsmnoH4bn_QZLsugN_OM=w1000-k-no" alt="Werkplek met spiegel">
+<img class="foto" loading="lazy" src="fotos/kapstoelen.jpg" alt="Kapstoelen voor ronde spiegels">
+<img class="foto" loading="lazy" src="fotos/wachttafel.jpg" alt="Wachttafel met rode stoelen bij het raam">
+<img class="foto" loading="lazy" src="fotos/werkplek.jpg" alt="Werkplek met spiegel">
 </div>
 </div></section>
 
