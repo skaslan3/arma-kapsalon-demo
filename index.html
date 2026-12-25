@@ -83,6 +83,36 @@ td{text-align:right}
 .contact .tekstlink{color:#fff;font-weight:600;text-underline-offset:4px}
 .bel{display:none}
 
+/* afspraakformulier */
+#afspraak .wrap{max-width:760px}
+#afspraak .uitleg{margin-top:14px}
+#afspraak form{margin-top:36px;display:grid;gap:34px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.veld label{display:block;padding:0;margin-bottom:12px;font-weight:600;font-size:1.15rem;color:var(--pruim)}
+.veld label span{font-weight:400;font-size:1rem;color:var(--tekst)}
+.keuzes{display:grid;gap:10px}
+.keuzes.wie{grid-template-columns:repeat(3,1fr)}
+.keuzes.dagen{grid-template-columns:repeat(6,1fr)}
+.keuzes.tijden{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.keuze{position:relative;display:block}
+.keuze input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.keuze span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:6px;border:2px solid var(--lijn);border-radius:4px;background:#fff;color:var(--pruim);font-weight:600;line-height:1.3;text-align:center;font-variant-numeric:tabular-nums}
+.keuze small{font-weight:400;font-size:.9rem}
+.dagen .keuze span{min-height:72px}
+.keuze input:hover+span{border-color:var(--rood)}
+.keuze input:checked+span{background:var(--rood);border-color:var(--rood);color:#fff}
+.keuze input:focus-visible+span{outline:3px solid var(--rood);outline-offset:3px}
+.dagdeel{margin:18px 0 8px}
+.hint{font-size:.95rem;margin-top:12px}
+.veld select,.veld input,.veld textarea{width:100%;min-height:54px;padding:12px 14px;border:2px solid #a48f93;border-radius:4px;background:#fff;color:var(--pruim);font:400 17px/1.4 var(--body)}
+.veld textarea{min-height:88px;resize:vertical}
+.fout{margin-top:10px;font-weight:600;color:var(--rood-d)}
+.fout:empty{display:none}
+.verstuur{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verstuur .knop{align-items:center;justify-content:center;min-height:58px;font:600 1.1rem/1.3 var(--body);cursor:pointer}
+.klaar{padding:18px 20px;background:var(--licht);border-radius:4px;color:var(--pruim)}
+.klaar a{font-weight:600;white-space:nowrap}
+
 @media(max-width:820px){
 nav{display:none}
 header .wrap{justify-content:center;padding:14px 0}
@@ -96,9 +126,17 @@ section{padding:60px 0}
 .post{flex:0 0 min(82vw,340px);height:calc(min(82vw,340px) + 54px);padding-top:0;scroll-snap-align:center}
 .contact{grid-template-columns:1fr;gap:48px}
 body{padding-bottom:64px}
-.bel{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--rood);color:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
-.bel a{padding:18px 8px;text-align:center;text-decoration:none;font-weight:600}
+.bel{display:grid;grid-template-columns:1.25fr 1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--rood);color:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.bel.weg{display:none}
+.bel a{padding:18px 4px;text-align:center;text-decoration:none;font-weight:600}
 .bel a+a{border-left:1px solid rgba(255,255,255,.4)}
+}
+@media(max-width:600px){
+.keuzes.dagen{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;margin-inline:-20px;padding:4px 20px 8px}
+.dagen .keuze{flex:0 0 82px;scroll-snap-align:start}
+.keuzes.tijden{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tijden .keuze span{padding:6px 2px}
+.verstuur{grid-template-columns:1fr}
 }
 @media(max-width:460px){.hero .knop{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -108,7 +146,7 @@ body{padding-bottom:64px}
 <div class="demo">Demo: een ontwerpvoorstel, niet de officiële website van Arma Kapsalon</div>
 <header><div class="wrap">
 <a class="logo" href="#top"><img src="https://www.armakapsalon.nl/wp-content/uploads/2019/04/Arma-logo.png" alt="Arma Kapsalon" width="450" height="90"></a>
-<nav aria-label="Hoofdmenu"><a href="#werk">Voorbeelden</a><a href="#prijzen">Prijzen</a><a href="#zaak">De zaak</a><a href="#contact">Openingstijden en contact</a></nav>
+<nav aria-label="Hoofdmenu"><a href="#afspraak">Afspraak maken</a><a href="#werk">Voorbeelden</a><a href="#prijzen">Prijzen</a><a href="#zaak">De zaak</a><a href="#contact">Openingstijden en contact</a></nav>
 </div></header>
 <div class="luifel-w"><div class="luifel"></div></div>
 
@@ -118,8 +156,9 @@ body{padding-bottom:64px}
 <h1>Uw kapper in <span style="white-space:nowrap">Velsen-Noord.</span> Geen knipfabriek.</h1>
 <p>Bij Arma nemen we de tijd voor u. Dames, heren en kinderen zijn welkom, voor een redelijke prijs.</p>
 <div class="knoppen">
-<a class="knop" href="tel:+31642147034">Afspraak heren<b>06 42 14 70 34</b></a>
-<a class="knop licht" href="tel:+31614805908">Afspraak dames<b>06 14 80 59 08</b></a>
+<a class="knop" href="#afspraak">Kies zelf dag en tijd<b>Afspraak maken</b></a>
+<a class="knop licht" href="tel:+31642147034">Bel voor heren<b>06 42 14 70 34</b></a>
+<a class="knop licht" href="tel:+31614805908">Bel voor dames<b>06 14 80 59 08</b></a>
 </div>
 <a class="score" href="https://www.google.com/maps/search/Arma+Kapsalon+Stratingplantsoen+11+Velsen-Noord?hl=nl">4,8 van 5 op Google, uit 108 reviews</a>
 </div>
@@ -137,6 +176,31 @@ body{padding-bottom:64px}
 <div class="post"><iframe loading="lazy" src="https://www.instagram.com/p/CQBMBQmFc6l/embed/" title="Instagram-post van Arma Kapsalon: lang van boven, andere kant" scrolling="no"></iframe></div>
 </div>
 <a class="meer" href="https://www.instagram.com/arma_kapsalon/">Bekijk meer kapsels op Instagram</a>
+</div></section>
+
+<section id="afspraak" style="border-top:1px solid var(--lijn)"><div class="wrap">
+<h2>Afspraak maken</h2>
+<p class="uitleg">Kies wat u wilt en wanneer u kunt. Uw bericht staat daarna klaar op uw telefoon, u hoeft het alleen nog te versturen.</p>
+<form novalidate>
+<fieldset aria-describedby="f-wie"><legend>Voor wie is de afspraak?</legend>
+<div class="keuzes wie">
+<label class="keuze"><input type="radio" name="wie" value="Heren"><span>Heer</span></label>
+<label class="keuze"><input type="radio" name="wie" value="Dames"><span>Dame</span></label>
+<label class="keuze"><input type="radio" name="wie" value="Kind"><span>Kind</span></label>
+</div><p class="fout" id="f-wie"></p></fieldset>
+<div class="veld"><label for="wat">Wat wilt u laten doen?</label>
+<select id="wat" name="wat" aria-describedby="f-wat" disabled><option value="">Kies eerst voor wie</option></select><p class="fout" id="f-wat"></p></div>
+<fieldset aria-describedby="f-dag"><legend>Welke dag?</legend>
+<div class="keuzes dagen" id="dagen"></div><p class="fout" id="f-dag"></p>
+<p class="hint">Op zondag zijn we gesloten. Wilt u rond een feestdag komen? Bel ons dan even.</p></fieldset>
+<fieldset aria-describedby="f-tijd"><legend>Hoe laat ongeveer?</legend>
+<div id="tijdkeuze"><p>Kies eerst een dag.</p></div><p class="fout" id="f-tijd"></p></fieldset>
+<div class="veld"><label for="naam">Uw naam</label><input id="naam" name="naam" autocomplete="name" enterkeyhint="done" maxlength="60" aria-describedby="f-naam"><p class="fout" id="f-naam"></p></div>
+<div class="veld"><label for="extra">Opmerking <span>(mag leeg blijven)</span></label><textarea id="extra" name="extra" maxlength="300" placeholder="Bijvoorbeeld: ook graag verven"></textarea></div>
+<div><div class="verstuur"><button class="knop" value="wa">Verstuur via WhatsApp</button><button class="knop licht" value="sms">Verstuur via sms</button></div>
+<p class="hint">De afspraak staat pas vast als wij uw bericht hebben bevestigd.</p></div>
+<p class="klaar" id="klaar" role="status" hidden></p>
+</form>
 </div></section>
 
 <section id="prijzen"><div class="wrap">
@@ -194,7 +258,7 @@ body{padding-bottom:64px}
 <tr><th scope="row">Zaterdag</th><td>10:00 – 18:00</td></tr>
 <tr><th scope="row">Zondag</th><td>Gesloten</td></tr>
 </table></div>
-<div><h2>Afspraak maken</h2>
+<div><h2>Bellen of langskomen</h2>
 <div class="knoppen">
 <a class="knop" href="tel:+31642147034">Heren<b>06 42 14 70 34</b></a>
 <a class="knop licht" href="tel:+31614805908">Dames<b>06 14 80 59 08</b></a>
@@ -205,9 +269,70 @@ body{padding-bottom:64px}
 </div>
 </div></section>
 </main>
-<div class="bel"><a href="tel:+31642147034">Bel heren</a><a href="tel:+31614805908">Bel dames</a></div>
+<div class="bel"><a href="#afspraak">Afspraak</a><a href="tel:+31642147034">Bel heren</a><a href="tel:+31614805908">Bel dames</a></div>
 <script>
 document.querySelectorAll('#tijden tr')[(new Date().getDay()+6)%7].classList.add('nu');
+
+// Afspraakformulier: zet een bericht klaar in WhatsApp of sms, er wordt niets opgeslagen
+(()=>{
+const $=i=>document.getElementById(i),form=document.querySelector('#afspraak form');
+const NR={Heren:['31642147034','06 42 14 70 34'],Dames:['31614805908','06 14 80 59 08']};
+NR.Kind=NR.Heren;
+// Openingstijden per weekdag in uren, 0 = zondag
+const OPEN=[null,[13,18],[9,18],[9,18],[9,21],[9,18],[10,18]];
+const kleur=['Haren verven, vanaf € 15','Permanent kort haar, € 65','Permanent lang haar, € 75','Keratinebehandeling, vanaf € 50'];
+const gezicht=['Wenkbrauwen epileren, € 10','Wenkbrauwen epileren en verven, € 18','Gezicht epileren met touw en wax, € 25','Compleet pakket gezicht, € 45'];
+const anders='Iets anders (zie opmerking)';
+const WAT={
+Heren:['Heren knippen, € 20',...kleur,...gezicht,anders],
+Dames:['Knippen, € 22','Kort kapsel, € 20','Knippen en drogen, € 25','Knippen, wassen en model föhnen, € 30','Model föhnen, vanaf € 10',...kleur,'Coupe soleil kort haar, € 1,50 per folie','Coupe soleil lang haar, € 2,50 per folie','Watergolven, € 20',...gezicht,anders],
+Kind:['Kinderen knippen, € 17 (woensdag € 15)',anders]};
+const pasen=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,k=(a+11*h+22*l)/451|0,n=h+l-7*k+114;return new Date(y,(n/31|0)-1,n%31+1)};
+const feestdag=d=>['1-1','4-27','12-25','12-26'].includes(d.getMonth()+1+'-'+d.getDate())||[0,1,39,49,50].includes(Math.round((d-pasen(d.getFullYear()))/864e5));
+const nl=(d,o)=>d.toLocaleDateString('nl-NL',o),uur=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+// Tijden per half uur; vandaag alleen tijden vanaf een uur na nu
+const tijden=d=>{const o=OPEN[d.getDay()],nu=new Date(),min=d.toDateString()===nu.toDateString()?nu.getHours()*60+nu.getMinutes()+60:0,t=[];
+if(o&&!feestdag(d))for(let m=o[0]*60;m<o[1]*60;m+=30)if(m>=min)t.push(m);return t};
+const keuze=(naam,waarde,tekst)=>`<label class="keuze"><input type="radio" name="${naam}" value="${waarde}"><span>${tekst}</span></label>`;
+
+const vandaag=new Date();vandaag.setHours(0,0,0,0);
+const dagen=[];
+for(let i=0;dagen.length<12;i++){const d=new Date(vandaag);d.setDate(d.getDate()+i);if(tijden(d).length)dagen.push(d)}
+$('dagen').innerHTML=dagen.map((d,i)=>keuze('dag',i,`<small>${+d===+vandaag?'vandaag':nl(d,{weekday:'short'})}</small>${nl(d,{day:'numeric',month:'short'})}`)).join('');
+
+const toonTijden=()=>{
+const oud=form.tijd&&form.tijd.value,t=tijden(dagen[form.dag.value]);
+$('tijdkeuze').innerHTML=[['Ochtend',0,720],['Middag',720,1080],['Avond',1080,1440]].map(([n,a,b])=>{const x=t.filter(m=>m>=a&&m<b);
+return x.length?`<p class="dagdeel">${n}</p><div class="keuzes tijden">${x.map(m=>keuze('tijd',uur(m),uur(m))).join('')}</div>`:''}).join('');
+form.querySelectorAll('[name=tijd]').forEach(i=>i.checked=i.value===oud)};
+
+form.addEventListener('change',e=>{
+const n=e.target.name;
+if(n==='wie'){$('wat').disabled=false;$('wat').innerHTML='<option value="">Kies een behandeling</option>'+WAT[form.wie.value].map(w=>`<option>${w}</option>`).join('');if(form.wie.value==='Kind')$('wat').selectedIndex=1;$('f-wat').textContent=''}
+if(n==='dag')toonTijden();
+if($('f-'+n))$('f-'+n).textContent='';
+$('klaar').hidden=true});
+form.addEventListener('input',e=>{if(e.target.name==='naam')$('f-naam').textContent=''});
+// Enter in het naamveld sluit het toetsenbord in plaats van het bericht te versturen
+$('naam').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const v=n=>{const f=form.elements[n];return f?f.value.trim():''};
+const mist=[['wie','Kies voor wie de afspraak is.'],['wat','Kies een behandeling.'],['dag','Kies een dag.'],['tijd','Kies een tijd.'],['naam','Vul uw naam in.']].filter(([n,t])=>{const leeg=!v(n);$('f-'+n).textContent=leeg?t:'';return leeg});
+if(mist.length){const n=mist[0][0],el=form.querySelector(`[name=${n}]:not(:disabled)`),blok=$('f-'+n).parentElement;
+if(el)el.focus({preventScroll:true});blok.scrollIntoView({block:'center'});return}
+const [nr,toon]=NR[v('wie')],dag=nl(dagen[v('dag')],{weekday:'long',day:'numeric',month:'long'});
+const tekst=['Hallo Arma Kapsalon, ik wil graag een afspraak maken.','','Naam: '+v('naam'),'Voor: '+({Heren:'heer',Dames:'dame',Kind:'kind'})[v('wie')],'Behandeling: '+v('wat'),'Wanneer: '+dag+' rond '+v('tijd'),...(v('extra')?['Opmerking: '+v('extra')]:[]),'','Kunt u dit bevestigen?'].join('\n');
+const sms=e.submitter&&e.submitter.value==='sms';
+$('klaar').innerHTML=`Uw bericht staat klaar in ${sms?'uw sms-app':'WhatsApp'}. Vergeet niet om het daar te versturen. Lukt het niet? Bel <a href="tel:+${nr}">${toon}</a>.`;
+$('klaar').hidden=false;
+if(sms)location.href=`sms:+${nr}?&body=${encodeURIComponent(tekst)}`;
+else window.open(`https://wa.me/${nr}?text=${encodeURIComponent(tekst)}`,'_blank','noopener')});
+
+// De balk onderaan zit het formulier niet in de weg
+new IntersectionObserver(([x])=>document.querySelector('.bel').classList.toggle('weg',x.isIntersecting),{rootMargin:'-40% 0px -40% 0px'}).observe($('afspraak'));
+})();
 </script>
 </body>
 </html>
