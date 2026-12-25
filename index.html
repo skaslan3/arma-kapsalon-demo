@@ -91,7 +91,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 legend,.veld label{display:block;padding:0;margin-bottom:12px;font-weight:600;font-size:1.15rem;color:var(--pruim)}
 .veld label span{font-weight:400;font-size:1rem;color:var(--tekst)}
 .keuzes{display:grid;gap:10px}
-.keuzes.wie{grid-template-columns:repeat(3,1fr)}
+.keuzes.wie{grid-template-columns:repeat(4,1fr)}
 .keuzes.dagen{grid-template-columns:repeat(6,1fr)}
 .keuzes.tijden{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 .keuze{position:relative;display:block}
@@ -137,6 +137,7 @@ body{padding-bottom:64px}
 .keuzes.tijden{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .tijden .keuze span{padding:6px 2px}
 .verstuur{grid-template-columns:1fr}
+.keuzes.wie{grid-template-columns:1fr 1fr}
 }
 @media(max-width:460px){.hero .knop{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -186,7 +187,8 @@ body{padding-bottom:64px}
 <div class="keuzes wie">
 <label class="keuze"><input type="radio" name="wie" value="Heren"><span>Heer</span></label>
 <label class="keuze"><input type="radio" name="wie" value="Dames"><span>Dame</span></label>
-<label class="keuze"><input type="radio" name="wie" value="Kind"><span>Kind</span></label>
+<label class="keuze"><input type="radio" name="wie" value="Jongen"><span>Jongen</span></label>
+<label class="keuze"><input type="radio" name="wie" value="Meisje"><span>Meisje</span></label>
 </div><p class="fout" id="f-wie"></p></fieldset>
 <div class="veld"><label for="wat">Wat wilt u laten doen?</label>
 <select id="wat" name="wat" aria-describedby="f-wat" disabled><option value="">Kies eerst voor wie</option></select><p class="fout" id="f-wat"></p></div>
@@ -277,7 +279,7 @@ document.querySelectorAll('#tijden tr')[(new Date().getDay()+6)%7].classList.add
 (()=>{
 const $=i=>document.getElementById(i),form=document.querySelector('#afspraak form');
 const NR={Heren:['31642147034','06 42 14 70 34'],Dames:['31614805908','06 14 80 59 08']};
-NR.Kind=NR.Heren;
+NR.Jongen=NR.Heren;NR.Meisje=NR.Dames;
 // Openingstijden per weekdag in uren, 0 = zondag
 const OPEN=[null,[13,18],[9,18],[9,18],[9,21],[9,18],[10,18]];
 const kleur=['Haren verven, vanaf € 15','Permanent kort haar, € 65','Permanent lang haar, € 75','Keratinebehandeling, vanaf € 50'];
@@ -286,7 +288,8 @@ const anders='Iets anders (zie opmerking)';
 const WAT={
 Heren:['Heren knippen, € 20',...kleur,...gezicht,anders],
 Dames:['Knippen, € 22','Kort kapsel, € 20','Knippen en drogen, € 25','Knippen, wassen en model föhnen, € 30','Model föhnen, vanaf € 10',...kleur,'Coupe soleil kort haar, € 1,50 per folie','Coupe soleil lang haar, € 2,50 per folie','Watergolven, € 20',...gezicht,anders],
-Kind:['Kinderen knippen, € 17 (woensdag € 15)',anders]};
+};
+WAT.Jongen=WAT.Meisje=['Kinderen knippen, € 17 (woensdag € 15)',anders];
 const pasen=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,k=(a+11*h+22*l)/451|0,n=h+l-7*k+114;return new Date(y,(n/31|0)-1,n%31+1)};
 const feestdag=d=>['1-1','4-27','12-25','12-26'].includes(d.getMonth()+1+'-'+d.getDate())||[0,1,39,49,50].includes(Math.round((d-pasen(d.getFullYear()))/864e5));
 const nl=(d,o)=>d.toLocaleDateString('nl-NL',o),uur=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -308,7 +311,7 @@ form.querySelectorAll('[name=tijd]').forEach(i=>i.checked=i.value===oud)};
 
 form.addEventListener('change',e=>{
 const n=e.target.name;
-if(n==='wie'){$('wat').disabled=false;$('wat').innerHTML='<option value="">Kies een behandeling</option>'+WAT[form.wie.value].map(w=>`<option>${w}</option>`).join('');if(form.wie.value==='Kind')$('wat').selectedIndex=1;$('f-wat').textContent=''}
+if(n==='wie'){$('wat').disabled=false;$('wat').innerHTML='<option value="">Kies een behandeling</option>'+WAT[form.wie.value].map(w=>`<option>${w}</option>`).join('');if(WAT[form.wie.value]===WAT.Jongen)$('wat').selectedIndex=1;$('f-wat').textContent=''}
 if(n==='dag')toonTijden();
 if($('f-'+n))$('f-'+n).textContent='';
 $('klaar').hidden=true});
@@ -323,7 +326,7 @@ const mist=[['wie','Kies voor wie de afspraak is.'],['wat','Kies een behandeling
 if(mist.length){const n=mist[0][0],el=form.querySelector(`[name=${n}]:not(:disabled)`),blok=$('f-'+n).parentElement;
 if(el)el.focus({preventScroll:true});blok.scrollIntoView({block:'center'});return}
 const [nr,toon]=NR[v('wie')],dag=nl(dagen[v('dag')],{weekday:'long',day:'numeric',month:'long'});
-const tekst=['Hallo Arma Kapsalon, ik wil graag een afspraak maken.','','Naam: '+v('naam'),'Voor: '+({Heren:'heer',Dames:'dame',Kind:'kind'})[v('wie')],'Behandeling: '+v('wat'),'Wanneer: '+dag+' rond '+v('tijd'),...(v('extra')?['Opmerking: '+v('extra')]:[]),'','Kunt u dit bevestigen?'].join('\n');
+const tekst=['Hallo Arma Kapsalon, ik wil graag een afspraak maken.','','Naam: '+v('naam'),'Voor: '+({Heren:'heer',Dames:'dame',Jongen:'jongen (kind)',Meisje:'meisje (kind)'})[v('wie')],'Behandeling: '+v('wat'),'Wanneer: '+dag+' rond '+v('tijd'),...(v('extra')?['Opmerking: '+v('extra')]:[]),'','Kunt u dit bevestigen?'].join('\n');
 const sms=e.submitter&&e.submitter.value==='sms';
 $('klaar').innerHTML=`Uw bericht staat klaar in ${sms?'uw sms-app':'WhatsApp'}. Vergeet niet om het daar te versturen. Lukt het niet? Bel <a href="tel:+${nr}">${toon}</a>.`;
 $('klaar').hidden=false;
